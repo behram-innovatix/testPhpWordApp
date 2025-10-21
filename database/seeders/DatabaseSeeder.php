@@ -2,6 +2,9 @@
 
 namespace Database\Seeders;
 
+use App\Models\ReportCard;
+use App\Models\ReportCardTemplate;
+use App\Models\Student;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,11 +18,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory(5)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        Student::factory(5)->create();
+
+        ReportCard::factory(5)->create();
+
+        ReportCardTemplate::factory(5)->create();
     }
 }

@@ -45,4 +45,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    /**
+     * Get the students for the users.
+     */
+    public function students()
+    {
+        return $this->hasMany(Student::class);
+    }
 }
