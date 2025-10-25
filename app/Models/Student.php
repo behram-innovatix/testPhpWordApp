@@ -25,4 +25,10 @@ class Student extends Model
     {
         return $this->hasMany(ReportCard::class);
     }
+
+    public function subjects()
+    {
+        return $this->belongsToMany(Subject::class, 'student_subject')
+            ->withTimestamps();
+    }
 }

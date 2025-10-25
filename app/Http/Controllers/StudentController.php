@@ -36,9 +36,9 @@ class StudentController extends Controller
         //
         $request->validate([
             'template_name' => 'required|string|max:255',
-            'template_name' => 'required|mimes:doc,docx,odt,pdf|max:2048',
+            'template_file' => 'required|mimes:doc,docx,odt,pdf|max:2048',
         ]);
-        $file = $request->file('template');
+        $file = $request->file('template_file');
 
         Storage::disk('public')->put('templates/'.$file->getClientOriginalName(), file_get_contents($file));
         $filePath = 'templates/'.$file->getClientOriginalName();

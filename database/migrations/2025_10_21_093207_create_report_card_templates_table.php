@@ -14,7 +14,6 @@ return new class extends Migration
     {
         Schema::create('report_card_templates', function (Blueprint $table) {
             $table->id();
-            $table->foreignIdFor(ReportCard::class)->cascadeOnDelete();
             $table->string('template_name');
             $table->string('file_path');
             $table->timestamps();

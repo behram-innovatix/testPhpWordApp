@@ -11,7 +11,6 @@ class ReportCardTemplate extends Model
 
     //
     protected $fillable = [
-        'report_card_id',
         'template_name',
         'file_path',
     ];

@@ -12,6 +12,7 @@ class ReportCard extends Model
     //
     protected $fillable = [
         'student_id',
+        'subject_Id',
         'term',
         'grade',
         'remarks',
@@ -25,5 +26,11 @@ class ReportCard extends Model
     public function templates()
     {
         return $this->hasMany(ReportCardTemplate::class);
+    }
+
+    public function subjects()
+    {
+        return $this->belongsToMany(Subject::class, 'report_card_subject')
+            ->withTimestamps();
     }
 }

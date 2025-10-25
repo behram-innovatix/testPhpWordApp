@@ -19,7 +19,6 @@ class ReportCardTemplateFactory extends Factory
     {
         return [
             //
-            'report_card_id' => ReportCard::factory(),
             'template_name' => fake()->word(),
             'file_path' => fake()->filePath(),
         ];
